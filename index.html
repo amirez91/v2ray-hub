@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V2Ray Hub</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0b1020;
+  color: white;
+}
+
+header {
+  padding: 22px 7%;
+  border-bottom: 1px solid #293650;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #62e6c5;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 15px 35px;
+}
+
+.hero h1 span {
+  color: #62e6c5;
+}
+
+.hero p {
+  color: #aab4ca;
+  line-height: 2;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.search, .file-input {
+  width: 100%;
+  padding: 15px;
+  background: #151e33;
+  color: white;
+  border: 1px solid #34415d;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+
+.file-label {
+  display: inline-block;
+  background: #62e6c5;
+  color: #08151a;
+  padding: 13px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+#file {
+  display: none;
+}
+
+#message {
+  color: #62e6c5;
+  margin: 15px 0;
+  line-height: 2;
+}
+
+#serverList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin: 25px 0 50px;
+}
+
+.server {
+  background: #151e33;
+  border: 1px solid #293650;
+  border-radius: 15px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+
+.server h3 {
+  margin-top: 0;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  color: #aab4ca;
+  font-size: 14px;
+}
+
+.value {
+  color: white;
+}
+
+.copy {
+  width: 100%;
+  background: #62e6c5;
+  color: #08151a;
+  border: none;
+  padding: 13px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.empty {
+  color: #aab4ca;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #293650;
+  color: #8290a9;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">V2Ray Hub</div>
+  <div>صفحه اصلی</div>
+</header>
+
+<section class="hero">
+  <h1>سرورهای <span>V2Ray</span></h1>
+  <p>
+    سرورهای اضافه‌شده از پنل مدیریت را مشاهده کن.
+    <br>
+    برای دریافت آخرین فهرست، فایل JSON را بارگذاری کن.
+  </p>
+</section>
+
+<main class="container">
+
+  <h3>بارگذاری فهرست سرورها</h3>
+
+  <label class="file-label" for="file">
+    انتخاب فایل servers.json
+  </label>
+
+  <input type="file" id="file" accept=".json,application/json">
+
+  <div id="message">
+    هنوز فایلی بارگذاری نشده است.
+  </div>
+
+  <input
+    type="text"
+    class="search"
+    id="search"
+    placeholder="جستجوی نام، کشور یا پروتکل..."
+  >
+
+  <h2>فهرست سرورها</h2>
+
+  <div id="serverList">
+    <p class="empty">ابتدا فایل JSON را بارگذاری کن.</p>
+  </div>
+
+</main>
+
+<footer>
+  V2Ray Hub - نسخه آزمایشی
+</footer>
+
+<script>
+
+let servers = [];
+
+const fileInput = document.getElementById("file");
+const message = document.getElementById("message");
+const list = document.getElementById("serverList");
+const search = document.getElementById("search");
+
+fileInput.addEventListener("change", function(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    try {
+
+      const data = JSON.parse(e.target.result);
+
+      if (!Array.isArray(data)) {
+        throw new Error("فرمت فایل صحیح نیست.");
+      }
+
+      const valid = data.every(server =>
+        server &&
+        typeof server.name === "string" &&
+        typeof server.country === "string" &&
+        typeof server.protocol === "string" &&
+        typeof server.config === "string"
+      );
+
+      if (!valid) {
+        throw new Error("ساختار اطلاعات سرورها صحیح نیست.");
+      }
+
+      servers = data;
+      renderServers();
+
+      message.textContent =
+        servers.length + " سرور با موفقیت بارگذاری شد.";
+
+    } catch(error) {
+
+      message.textContent =
+        "خطا: فایل JSON معتبر نیست یا ساختار آن اشتباه است.";
+
+      servers = [];
+      renderServers();
+
+    }
+
+  };
+
+  reader.readAsText(file);
+
+});
+
+function renderServers() {
+
+  list.innerHTML = "";
+
+  const term = search.value.trim().toLowerCase();
+
+  const filtered = servers.filter(server => {
+    return (
+      server.name.toLowerCase().includes(term) ||
+      server.country.toLowerCase().includes(term) ||
+      server.protocol.toLowerCase().includes(term)
+    );
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML =
+      '<p class="empty">سروری پیدا نشد.</p>';
+    return;
+  }
+
+  filtered.forEach(server => {
+
+    const card = document.createElement("article");
+    card.className = "server";
+
+    const title = document.createElement("h3");
+    title.textContent = server.name;
+
+    const country = document.createElement("div");
+    country.className = "info";
+
+    const countryLabel = document.createElement("span");
+    countryLabel.textContent = "کشور";
+
+    const countryValue = document.createElement("span");
+    countryValue.className = "value";
+    countryValue.textContent = server.country;
+
+    country.append(countryLabel, countryValue);
+
+    const protocol = document.createElement("div");
+    protocol.className = "info";
+
+    const protocolLabel = document.createElement("span");
+    protocolLabel.textContent = "پروتکل";
+
+    const protocolValue = document.createElement("span");
+    protocolValue.className = "value";
+    protocolValue.textContent = server.protocol;
+
+    protocol.append(protocolLabel, protocolValue);
+
+    const ping = document.createElement("div");
+    ping.className = "info";
+    ping.textContent = "پینگ: اندازه‌گیری نشده";
+
+    const button = document.createElement("button");
+    button.className = "copy";
+    button.textContent = "کپی کانفیگ";
+
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(server.config);
+        button.textContent = "کپی شد!";
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = server.config;
+        document.body.appendChild(area);
+        area.select();
+
+        const copied = document.execCommand("copy");
+        area.remove();
+
+        button.textContent = copied ? "کپی شد!" : "کپی نشد";
+      }
+
+      setTimeout(() => {
+        button.textContent = "کپی کانفیگ";
+      }, 1800);
+    });
+
+    card.append(title, country, protocol, ping, button);
+    list.appendChild(card);
+
+  });
+
+}
+
+search.addEventListener("input", renderServers);
+
+</script>
+
+</body>
+</html>
