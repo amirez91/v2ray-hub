@@ -4,344 +4,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>V2Ray Hub</title>
+<title>پنل مدیریت V2Ray Hub</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  font-family: Tahoma, Arial, sans-serif;
-}
-
-body {
-  margin: 0;
-  background: #0b1020;
-  color: white;
-}
-
-header {
-  padding: 22px 7%;
-  border-bottom: 1px solid #293650;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  color: #62e6c5;
-  font-size: 23px;
-  font-weight: bold;
-}
-
-.hero {
-  text-align: center;
-  padding: 55px 15px 35px;
-}
-
-.hero h1 span {
-  color: #62e6c5;
-}
-
-.hero p {
-  color: #aab4ca;
-  line-height: 2;
-}
-
-.container {
-  width: 90%;
-  max-width: 1000px;
-  margin: auto;
-}
-
-.search, .file-input {
-  width: 100%;
-  padding: 15px;
-  background: #151e33;
-  color: white;
-  border: 1px solid #34415d;
-  border-radius: 10px;
-  margin: 12px 0;
-}
-
-.file-label {
-  display: inline-block;
-  background: #62e6c5;
-  color: #08151a;
-  padding: 13px 18px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-weight: bold;
-  margin: 10px 0;
-}
-
-#file {
-  display: none;
-}
-
-#message {
-  color: #62e6c5;
-  margin: 15px 0;
-  line-height: 2;
-}
-
-#serverList {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 18px;
-  margin: 25px 0 50px;
-}
-
-.server {
-  background: #151e33;
-  border: 1px solid #293650;
-  border-radius: 15px;
-  padding: 20px;
-  overflow-wrap: anywhere;
-}
-
-.server h3 {
-  margin-top: 0;
-}
-
-.info {
-  display: flex;
-  justify-content: space-between;
-  margin: 15px 0;
-  color: #aab4ca;
-  font-size: 14px;
-}
-
-.value {
-  color: white;
-}
-
-.copy {
-  width: 100%;
-  background: #62e6c5;
-  color: #08151a;
-  border: none;
-  padding: 13px;
-  border-radius: 9px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 12px;
-}
-
-.empty {
-  color: #aab4ca;
-  text-align: center;
-  grid-column: 1 / -1;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  border-top: 1px solid #293650;
-  color: #8290a9;
-}
+*{box-sizing:border-box;font-family:Tahoma,Arial}
+body{margin:0;background:#0b1020;color:white;padding:25px 15px}
+.container{max-width:850px;margin:auto}
+h1{color:#62e6c5}
+.subtitle{color:#aab4ca;line-height:2}
+.panel{background:#151e33;border:1px solid #293650;border-radius:15px;padding:22px;margin-top:25px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 17px;background:#0b1020;border:1px solid #34415d;border-radius:9px;color:white;font-size:14px}
+textarea{min-height:110px;resize:vertical;direction:ltr}
+label{color:#cbd5e1;font-size:14px}
+button{padding:12px 17px;border:0;border-radius:9px;background:#62e6c5;color:#08151a;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+.delete{background:#ff6575}
+.server{border:1px solid #34415d;background:#10182b;border-radius:12px;padding:17px;margin-top:15px;overflow-wrap:anywhere}
+.server p{color:#aab4ca;font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+#message{margin-top:15px;color:#62e6c5;line-height:2}
+.note{color:#f5c46b;line-height:2;font-size:13px}
+.hidden{display:none}
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<header>
-  <div class="logo">V2Ray Hub</div>
-  <div>صفحه اصلی</div>
-</header>
+<h1>V2Ray Hub | پنل مدیریت</h1>
+<p class="subtitle">مدیریت سرورها و انتشار خودکار در سایت</p>
 
-<section class="hero">
-  <h1>سرورهای <span>V2Ray</span></h1>
-  <p>
-    سرورهای اضافه‌شده از پنل مدیریت را مشاهده کن.
-    <br>
-    برای دریافت آخرین فهرست، فایل JSON را بارگذاری کن.
-  </p>
-</section>
+<div class="panel">
+<h2>ورود مدیر</h2>
+<label>رمز مدیریت</label>
+<input id="password" type="password" placeholder="رمز Cloudflare را وارد کن">
+<button id="loginButton" type="button">ورود به پنل</button>
+<p id="loginMessage"></p>
+</div>
 
-<main class="container">
+<div id="adminPanel" class="hidden">
 
-  <h3>بارگذاری فهرست سرورها</h3>
+<div class="panel">
+<h2>افزودن سرور جدید</h2>
 
-  <label class="file-label" for="file">
-    انتخاب فایل servers.json
-  </label>
+<form id="serverForm">
+<label>نام سرور</label>
+<input id="name" placeholder="مثلاً سرور آلمان" required>
 
-  <input type="file" id="file" accept=".json,application/json">
+<label>کشور</label>
+<select id="country">
+<option value="آلمان">آلمان</option>
+<option value="فنلاند">فنلاند</option>
+<option value="هلند">هلند</option>
+<option value="فرانسه">فرانسه</option>
+<option value="آمریکا">آمریکا</option>
+<option value="سایر">سایر</option>
+</select>
 
-  <div id="message">
-    هنوز فایلی بارگذاری نشده است.
-  </div>
+<label>پروتکل</label>
+<select id="protocol">
+<option value="VLESS">VLESS</option>
+<option value="VMess">VMess</option>
+<option value="Trojan">Trojan</option>
+<option value="Shadowsocks">Shadowsocks</option>
+</select>
 
-  <input
-    type="text"
-    class="search"
-    id="search"
-    placeholder="جستجوی نام، کشور یا پروتکل..."
-  >
+<label>متن کانفیگ</label>
+<textarea id="config" placeholder="کانفیگ را اینجا وارد کن..." required></textarea>
 
-  <h2>فهرست سرورها</h2>
+<button type="submit">+ افزودن سرور</button>
+</form>
 
-  <div id="serverList">
-    <p class="empty">ابتدا فایل JSON را بارگذاری کن.</p>
-  </div>
+<p id="message"></p>
+</div>
 
-</main>
+<div class="panel">
+<h2>سرورهای ثبت‌شده</h2>
+<div id="serverList">در حال دریافت سرورها...</div>
 
-<footer>
-  V2Ray Hub - نسخه آزمایشی
-</footer>
+<div class="actions">
+<button type="button" id="exportButton">دریافت فایل JSON</button>
+<button type="button" id="clearButton" class="delete">حذف همه سرورها</button>
+</div>
+</div>
+
+</div>
+</div>
 
 <script>
+const API_URL = "https://curly-scene-e2fcv2ray-hub-api.amirezq1.workers.dev/api/servers";
 
 let servers = [];
+let adminPassword = "";
 
-const fileInput = document.getElementById("file");
-const message = document.getElementById("message");
-const list = document.getElementById("serverList");
-const search = document.getElementById("search");
+const $ = id => document.getElementById(id);
 
-fileInput.addEventListener("change", function(event) {
+function showMessage(message, error = false) {
+  $("message").textContent = message;
+  $("message").style.color = error ? "#ff6575" : "#62e6c5";
+}
 
-  const file = event.target.files[0];
+async function apiRequest(method, body = null, id = null) {
+  const url = new URL(API_URL);
 
-  if (!file) return;
+  if (id !== null) {
+    url.searchParams.set("id", id);
+  }
 
-  const reader = new FileReader();
-
-  reader.onload = function(e) {
-
-    try {
-
-      const data = JSON.parse(e.target.result);
-
-      if (!Array.isArray(data)) {
-        throw new Error("فرمت فایل صحیح نیست.");
-      }
-
-      const valid = data.every(server =>
-        server &&
-        typeof server.name === "string" &&
-        typeof server.country === "string" &&
-        typeof server.protocol === "string" &&
-        typeof server.config === "string"
-      );
-
-      if (!valid) {
-        throw new Error("ساختار اطلاعات سرورها صحیح نیست.");
-      }
-
-      servers = data;
-      renderServers();
-
-      message.textContent =
-        servers.length + " سرور با موفقیت بارگذاری شد.";
-
-    } catch(error) {
-
-      message.textContent =
-        "خطا: فایل JSON معتبر نیست یا ساختار آن اشتباه است.";
-
-      servers = [];
-      renderServers();
-
+  const options = {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      "X-Admin-Password": adminPassword
     }
-
   };
 
-  reader.readAsText(file);
+  if (body !== null) {
+    options.body = JSON.stringify(body);
+  }
 
-});
+  const response = await fetch(url, options);
+  const data = await response.json();
 
-function renderServers() {
+  if (!response.ok) {
+    throw new Error(data.error || "خطا در ارتباط با سرور");
+  }
 
-  list.innerHTML = "";
+  return data;
+}
 
-  const term = search.value.trim().toLowerCase();
+async function loadServers() {
+  $("serverList").textContent = "در حال دریافت سرورها...";
 
-  const filtered = servers.filter(server => {
-    return (
-      server.name.toLowerCase().includes(term) ||
-      server.country.toLowerCase().includes(term) ||
-      server.protocol.toLowerCase().includes(term)
-    );
-  });
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) throw new Error("خطا در دریافت اطلاعات");
 
-  if (filtered.length === 0) {
-    list.innerHTML =
-      '<p class="empty">سروری پیدا نشد.</p>';
+    servers = await response.json();
+
+    if (!Array.isArray(servers)) {
+      throw new Error("اطلاعات دریافتی معتبر نیست");
+    }
+
+    renderServers();
+  } catch (error) {
+    $("serverList").textContent = error.message;
+  }
+}
+
+async function login() {
+  adminPassword = $("password").value.trim();
+
+  if (!adminPassword) {
+    $("loginMessage").textContent = "رمز را وارد کن.";
     return;
   }
 
-  filtered.forEach(server => {
+  $("loginMessage").textContent = "در حال اتصال...";
 
-    const card = document.createElement("article");
+  try {
+    const response = await fetch(API_URL);
+
+    if (!response.ok) {
+      throw new Error("اتصال به سرور برقرار نشد");
+    }
+
+    $("adminPanel").classList.remove("hidden");
+    $("loginMessage").textContent = "اتصال برقرار شد.";
+    await loadServers();
+
+  } catch (error) {
+    adminPassword = "";
+    $("loginMessage").textContent = error.message;
+  }
+}
+
+function renderServers() {
+  const list = $("serverList");
+  list.innerHTML = "";
+
+  if (servers.length === 0) {
+    list.textContent = "هنوز سروری اضافه نشده است.";
+    return;
+  }
+
+  servers.forEach(server => {
+    const card = document.createElement("div");
     card.className = "server";
 
     const title = document.createElement("h3");
     title.textContent = server.name;
 
-    const country = document.createElement("div");
-    country.className = "info";
+    const country = document.createElement("p");
+    country.textContent = "کشور: " + server.country;
 
-    const countryLabel = document.createElement("span");
-    countryLabel.textContent = "کشور";
+    const protocol = document.createElement("p");
+    protocol.textContent = "پروتکل: " + server.protocol;
 
-    const countryValue = document.createElement("span");
-    countryValue.className = "value";
-    countryValue.textContent = server.country;
-
-    country.append(countryLabel, countryValue);
-
-    const protocol = document.createElement("div");
-    protocol.className = "info";
-
-    const protocolLabel = document.createElement("span");
-    protocolLabel.textContent = "پروتکل";
-
-    const protocolValue = document.createElement("span");
-    protocolValue.className = "value";
-    protocolValue.textContent = server.protocol;
-
-    protocol.append(protocolLabel, protocolValue);
-
-    const ping = document.createElement("div");
-    ping.className = "info";
-    ping.textContent = "پینگ: اندازه‌گیری نشده";
+    const config = document.createElement("p");
+    config.textContent = "کانفیگ: " + server.config.slice(0, 35) + "...";
 
     const button = document.createElement("button");
-    button.className = "copy";
-    button.textContent = "کپی کانفیگ";
+    button.className = "delete";
+    button.textContent = "حذف سرور";
 
     button.addEventListener("click", async () => {
+      if (!confirm("این سرور حذف شود؟")) return;
+
       try {
-        await navigator.clipboard.writeText(server.config);
-        button.textContent = "کپی شد!";
-      } catch {
-        const area = document.createElement("textarea");
-        area.value = server.config;
-        document.body.appendChild(area);
-        area.select();
-
-        const copied = document.execCommand("copy");
-        area.remove();
-
-        button.textContent = copied ? "کپی شد!" : "کپی نشد";
+        await apiRequest("DELETE", null, server.id);
+        showMessage("سرور حذف شد.");
+        await loadServers();
+      } catch (error) {
+        showMessage(error.message, true);
       }
-
-      setTimeout(() => {
-        button.textContent = "کپی کانفیگ";
-      }, 1800);
     });
 
-    card.append(title, country, protocol, ping, button);
+    card.append(title, country, protocol, config, button);
     list.appendChild(card);
-
   });
-
 }
 
-search.addEventListener("input", renderServers);
+$("loginButton").addEventListener("click", login);
 
+$("password").addEventListener("keydown", event => {
+  if (event.key === "Enter") login();
+});
+
+$("serverForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const server = {
+    name: $("name").value.trim(),
+    country: $("country").value,
+    protocol: $("protocol").value,
+    config: $("config").value.trim()
+  };
+
+  try {
+    await apiRequest("POST", server);
+    showMessage("سرور با موفقیت ذخیره شد.");
+    event.target.reset();
+    await loadServers();
+  } catch (error) {
+    showMessage(error.message, true);
+  }
+});
+
+$("clearButton").addEventListener("click", async () => {
+  if (!confirm("تمام سرورها حذف شوند؟")) return;
+
+  try {
+    await apiRequest("DELETE");
+    showMessage("تمام سرورها حذف شدند.");
+    await loadServers();
+  } catch (error) {
+    showMessage(error.message, true);
+  }
+});
+
+$("exportButton").addEventListener("click", () => {
+  const blob = new Blob(
+    [JSON.stringify(servers, null, 2)],
+    {type: "application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "servers.json";
+  link.click();
+  URL.revokeObjectURL(url);
+});
 </script>
-
 </body>
 </html>
