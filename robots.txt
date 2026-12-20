@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amirez91.github.io/v2ray-hub/sitemap.xml
