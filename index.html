@@ -3,65 +3,160 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>V2Ray Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V2Ray Hub | V2H</title>
 <link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#101522">
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#101522;color:#fff;
- font-family:Tahoma,Arial,sans-serif;
+  margin:0;
+  background:#101522;
+  color:#f1f5f9;
+  font-family:Tahoma,Arial,sans-serif;
 }
 header{
- text-align:center;padding:30px 15px 20px;
+  padding:22px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #263247;
 }
-h1{margin:0 0 10px;color:#65b5ff}
-header p{color:#9eabc0;font-size:13px}
-.container{max-width:950px;margin:auto;padding:15px}
-.filters{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+  width:52px;height:52px;
+  background:#263b60;
+  border-radius:15px;
+  display:grid;place-items:center;
+  font-size:21px;font-weight:bold;
+}
+h1{font-size:23px;margin:0}
+.subtitle{color:#94a3b8;font-size:12px;margin-top:6px}
+.status{color:#4ade80;font-size:12px}
+main{max-width:1000px;margin:45px auto;padding:0 20px}
+.intro{text-align:center;margin-bottom:30px}
+.intro h2{font-size:27px}
+.intro p{color:#94a3b8;font-size:14px}
+.filters{
+  display:flex;gap:12px;flex-wrap:wrap;
+  margin-bottom:22px;
+}
 input,select{
- flex:1;min-width:150px;padding:13px;
- border:1px solid #29364d;border-radius:10px;
- background:#192338;color:white;outline:none;
+  background:#1b2639;
+  color:white;
+  border:1px solid #34445e;
+  padding:14px;
+  border-radius:11px;
+  outline:none;
+  font-size:14px;
 }
-#status{color:#9eabc0;text-align:center;margin:15px}
-.servers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+input{flex:1;min-width:180px}
+select{min-width:150px}
+#count{color:#94a3b8;font-size:13px;margin:15px 0}
+.servers{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:17px;
+}
 .card{
- background:#192338;border:1px solid #29364d;
- border-radius:14px;padding:18px;
+  background:#1b2639;
+  border:1px solid #2d3b52;
+  border-radius:16px;
+  padding:20px;
+  transition:.2s;
 }
-.card h3{margin:0 0 15px;color:#75bdff}
-.info{font-size:13px;color:#c2ccda;line-height:2.2}
-.source{color:#70d9a2}
-button{
- width:100%;margin-top:12px;padding:11px;
- border:0;border-radius:9px;background:#237bd1;
- color:white;font-size:14px;cursor:pointer;
+.card:hover{
+  transform:translateY(-3px);
+  border-color:#5476a8;
 }
-.empty{text-align:center;color:#9eabc0;padding:30px}
-footer{text-align:center;color:#68778d;padding:30px;font-size:12px}
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+.card h3{margin:0;font-size:17px}
+.tag{
+  background:#243c37;
+  color:#4ade80;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:11px;
+}
+.info{
+  display:flex;
+  justify-content:space-between;
+  padding:9px 0;
+  border-bottom:1px solid #304057;
+  font-size:13px;
+}
+.info span:first-child{color:#94a3b8}
+.source{
+  margin-top:17px;
+  padding:11px;
+  background:#131e30;
+  border-radius:9px;
+  font-size:12px;
+  color:#b9c9df;
+  overflow-wrap:anywhere;
+}
+.source a{color:#79adff}
+#message{
+  text-align:center;
+  padding:35px;
+  color:#94a3b8;
+  grid-column:1/-1;
+}
+footer{
+  text-align:center;
+  color:#718096;
+  padding:35px 10px;
+  font-size:12px;
+}
+@media(max-width:500px){
+  header{padding:16px}
+  main{margin:30px auto}
+  .intro h2{font-size:22px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>V2Ray Hub</h1>
-<p>مرکز نمایش اطلاعات سرورها</p>
+  <div class="brand">
+    <div class="logo">V2H</div>
+    <div>
+      <h1>V2Ray Hub</h1>
+      <div class="subtitle">Server Information Hub</div>
+    </div>
+  </div>
+  <div class="status">● اطلاعات عمومی</div>
 </header>
 
-<main class="container">
-<div class="filters">
-<input id="search" placeholder="جستجوی سرور..." oninput="render()">
-<select id="country" onchange="render()">
-<option value="">همه کشورها</option>
-</select>
-</div>
+<main>
+  <section class="intro">
+    <h2>اطلاعات سرورها</h2>
+    <p>مشاهده، جستجو و بررسی اطلاعات عمومی سرورها</p>
+  </section>
 
-<div id="status">در حال دریافت اطلاعات...</div>
-<div class="servers" id="servers"></div>
+  <div class="filters">
+    <input id="search" placeholder="جستجوی نام، کشور یا پروتکل...">
+    <select id="country">
+      <option value="">همه کشورها</option>
+    </select>
+  </div>
+
+  <div id="count">در حال دریافت اطلاعات...</div>
+  <section class="servers" id="servers">
+    <div id="message">در حال دریافت اطلاعات...</div>
+  </section>
 </main>
 
-<footer>V2Ray Hub</footer>
+<footer>
+  V2Ray Hub · V2H © 2026
+</footer>
 
 <script>
 const API="https://script.google.com/macros/s/AKfycbwOWSp1FIwY0oB-tuvSI9rPAjETOFuNSZc9Y_GZR4UhgJntmMxOaXNwprxIRvBwI_2PLw/exec";
@@ -69,85 +164,113 @@ const API="https://script.google.com/macros/s/AKfycbwOWSp1FIwY0oB-tuvSI9rPAjETOF
 let allServers=[];
 
 function loadServers(){
- const script=document.createElement("script");
- const callback="showV2RayServers";
+  const script=document.createElement("script");
+  const callback="showV2RayServers";
 
- window[callback]=function(data){
-   allServers=Array.isArray(data)?data:[];
-   updateCountries();
-   render();
-   document.getElementById("status").textContent=
-     allServers.length+" سرور دریافت شد";
-   script.remove();
-   delete window[callback];
- };
+  window[callback]=function(data){
+    allServers=Array.isArray(data)?data:[];
+    updateCountries();
+    render();
 
- script.onerror=()=>{
-   document.getElementById("status").textContent=
-   "خطا در دریافت اطلاعات. اتصال API را بررسی کنید.";
-   script.remove();
- };
+    document.getElementById("count").textContent=
+      allServers.length+" مورد اطلاعات دریافت شد";
 
- script.src=API+"?api=1&callback="+callback+"&t="+Date.now();
- document.body.appendChild(script);
+    script.remove();
+    delete window[callback];
+  };
+
+  script.onerror=function(){
+    document.getElementById("message").textContent=
+      "دریافت اطلاعات ناموفق بود. لطفاً بعداً دوباره تلاش کنید.";
+    script.remove();
+    delete window[callback];
+  };
+
+  script.src=API+"?api=1&callback="+callback+"&t="+Date.now();
+  document.body.appendChild(script);
 }
 
 function updateCountries(){
- const select=document.getElementById("country");
- const countries=[...new Set(allServers.map(s=>s.country).filter(Boolean))];
- select.innerHTML='<option value="">همه کشورها</option>';
- countries.forEach(c=>{
-   const option=document.createElement("option");
-   option.value=c;
-   option.textContent=c;
-   select.appendChild(option);
- });
+  const select=document.getElementById("country");
+  const countries=[...new Set(
+    allServers.map(s=>s.country).filter(Boolean)
+  )];
+
+  select.innerHTML='<option value="">همه کشورها</option>';
+
+  countries.forEach(country=>{
+    const option=document.createElement("option");
+    option.value=country;
+    option.textContent=country;
+    select.appendChild(option);
+  });
 }
 
 function render(){
- const query=document.getElementById("search").value.toLowerCase();
- const country=document.getElementById("country").value;
- const list=allServers.filter(s=>
-   (!country||s.country===country)&&
-   [s.name,s.country,s.protocol,s.source]
-   .some(v=>String(v||"").toLowerCase().includes(query))
- );
+  const query=document.getElementById("search").value.toLowerCase();
+  const country=document.getElementById("country").value;
 
- const box=document.getElementById("servers");
- box.innerHTML="";
+  const filtered=allServers.filter(s=>{
+    const text=[s.name,s.country,s.protocol,s.source]
+      .join(" ").toLowerCase();
 
- if(!list.length){
-   box.innerHTML='<div class="empty">سروری پیدا نشد.</div>';
-   return;
- }
+    return text.includes(query)&&(!country||s.country===country);
+  });
 
- list.forEach(s=>{
-   const card=document.createElement("article");
-   card.className="card";
+  const container=document.getElementById("servers");
+  container.innerHTML="";
 
-   const title=document.createElement("h3");
-   title.textContent=s.name||"سرور بدون نام";
+  document.getElementById("count").textContent=
+    filtered.length+" مورد اطلاعات";
 
-   const info=document.createElement("div");
-   info.className="info";
+  if(!filtered.length){
+    container.innerHTML=
+      '<div id="message">اطلاعاتی برای نمایش وجود ندارد.</div>';
+    return;
+  }
 
-   const country=document.createElement("div");
-   country.textContent="کشور: "+(s.country||"نامشخص");
+  filtered.forEach(s=>{
+    const card=document.createElement("article");
+    card.className="card";
 
-   const protocol=document.createElement("div");
-   protocol.textContent="پروتکل: "+(s.protocol||"نامشخص");
+    const top=document.createElement("div");
+    top.className="card-top";
 
-   const source=document.createElement("div");
-   source.className="source";
-   source.textContent="منبع: "+(s.source||"نامشخص");
+    const title=document.createElement("h3");
+    title.textContent=s.name||"بدون نام";
 
-   info.append(country,protocol,source);
-   card.append(title,info);
-   box.appendChild(card);
- });
+    const tag=document.createElement("span");
+    tag.className="tag";
+    tag.textContent=s.protocol||"نامشخص";
+
+    top.append(title,tag);
+
+    const details=document.createElement("div");
+    details.className="info";
+
+    const label=document.createElement("span");
+    label.textContent="کشور";
+
+    const value=document.createElement("span");
+    value.textContent=s.country||"نامشخص";
+
+    details.append(label,value);
+
+    const source=document.createElement("div");
+    source.className="source";
+    source.textContent="منبع اطلاعات: "+(s.source||"نامشخص");
+
+    card.append(top,details,source);
+    container.appendChild(card);
+  });
 }
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("country").addEventListener("change",render);
 
 loadServers();
 </script>
+
 </body>
 </html>
+س
