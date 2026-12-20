@@ -7,170 +7,134 @@
 <title>V2Ray Hub</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#0b1220;color:#eaf2ff;
- font-family:Tahoma,Arial,sans-serif
-}
-header{
- padding:40px 15px;text-align:center;
- background:linear-gradient(135deg,#102b48,#101729);
- border-bottom:1px solid #263d58
-}
-header h1{color:#55d5ff;font-size:32px}
-header p{color:#a9bdd3}
-main{max-width:900px;margin:30px auto;padding:15px}
-.toolbar{
- display:flex;gap:10px;flex-wrap:wrap;
- background:#17243a;padding:15px;border-radius:13px
-}
-input,select{
- flex:1;min-width:160px;padding:13px;
- background:#0c1729;color:white;
- border:1px solid #344964;border-radius:9px
-}
-.server{
- background:#17243a;border:1px solid #2c405b;
- border-radius:14px;padding:18px;margin:15px 0
-}
-.server h3{color:#65d5ff;margin-top:0}
-.info{color:#a9bdd3;font-size:13px}
-.config{
- background:#0b1425;padding:13px;border-radius:9px;
- direction:ltr;overflow-wrap:anywhere;
- color:#b9e8ff;font-size:12px;line-height:2
-}
-button{
- background:#078dbb;color:white;border:0;
- padding:12px 18px;border-radius:8px;
- cursor:pointer;font-weight:bold
-}
-button:hover{opacity:.8}
-#status{text-align:center;color:#8ebbd8;padding:20px}
-footer{text-align:center;color:#71869e;padding:30px}
+body{margin:0;background:#0b1120;color:#edf4ff;font-family:Tahoma,Arial}
+header{text-align:center;padding:35px 15px;background:#131f35}
+h1{color:#55d5ff}
+main{max-width:850px;margin:25px auto;padding:15px}
+.server{background:#19263c;border:1px solid #30445e;border-radius:14px;padding:18px;margin:15px 0}
+.info{color:#aabbd2;font-size:13px}
+button{background:#078dbb;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+.config{width:100%;min-height:75px;background:#0b1425;color:#b9e8ff;padding:12px;border-radius:8px;direction:ltr;overflow-wrap:anywhere;margin:12px 0}
+#status{text-align:center;color:#8fb7d2}
 </style>
 </head>
 <body>
-
 <header>
 <h1>V2Ray Hub</h1>
-<p>مرکز نمایش سرورهای منتشرشده</p>
+<p>فهرست سرورهای منتشرشده</p>
 </header>
-
 <main>
-<div class="toolbar">
-<input id="search" placeholder="جستجوی سرور..." oninput="renderServers()">
-<select id="country" onchange="renderServers()">
-<option value="">همه کشورها</option>
-</select>
-<button onclick="loadServers()">بروزرسانی</button>
-</div>
-
-<p id="status">در حال دریافت اطلاعات...</p>
+<p id="status">در حال دریافت سرورها...</p>
 <div id="servers"></div>
 </main>
-
-<footer>V2Ray Hub</footer>
-
 <script>
-const API = "https://script.google.com/macros/s/AKfycbwOWSp1FIwY0oB-tuvSI9rPAjETOFuNSZc9Y_GZR4UhgJntmMxOaXNwprxIRvBwI_2PLw/exec";
-let allServers = [];
+
+const API = 'https://script.google.com/macros/s/AKfycbwOWSp1FIwY0oB-tuvSI9rPAjETOFuNSZc9Y_GZR4UhgJntmMxOaXNwprxIRvBwI_2PLw/exec?api=1&callback=showV2RayServers';
 
 function loadServers(){
- const status = document.getElementById("status");
- status.textContent = "در حال دریافت سرورها...";
+  document.getElementById('status').textContent =
+    'در حال دریافت سرورها...';
 
- window.receiveServers = function(data){
-  allServers = Array.isArray(data) ? data : [];
-  updateCountries();
-  renderServers();
- };
+  window.showV2RayServers = function(servers){
+    const area = document.getElementById('servers');
+    area.innerHTML = '';
 
- const old = document.getElementById("apiScript");
- if(old) old.remove();
+    if(!servers || !servers.length){
+      document.getElementById('status').textContent =
+        'هنوز سروری ثبت نشده است.';
+      return;
+    }
 
- const script = document.createElement("script");
- script.id = "apiScript";
- script.src = API + "?api=1&callback=receiveServers&t=" + Date.now();
- script.onerror = function(){
-  status.textContent = "ارتباط با سرور برقرار نشد.";
- };
- document.body.appendChild(script);
-}
+    document.getElementById('status').textContent =
+      servers.length + ' سرور موجود است';
 
-function updateCountries(){
- const select = document.getElementById("country");
- const current = select.value;
- const countries = [...new Set(
-  allServers.map(s=>s.country).filter(Boolean)
- )];
+    servers.forEach(s => {
+      const box = document.createElement('section');
+      box.className = 'server';
 
- select.innerHTML = '<option value="">همه کشورها</option>';
+      const title = document.createElement('h3');
+      title.textContent = s.name || 'بدون نام';
 
- countries.forEach(country=>{
-  const option = document.createElement("option");
-  option.value = country;
-  option.textContent = country;
-  select.appendChild(option);
- });
+      const info = document.createElement('p');
+      info.className = 'info';
+      info.textContent = (s.country || 'نامشخص') +
+        ' | ' + (s.protocol || '');
 
- select.value = current;
-}
+      const config = document.createElement('div');
+      config.className = 'config';
+      config.textContent = s.config || '';
 
-function renderServers(){
- const area = document.getElementById("servers");
- const search = document.getElementById("search").value.toLowerCase();
- const country = document.getElementById("country").value;
+      const copy = document.createElement('button');
+      copy.textContent = 'کپی کانفیگ';
 
- area.innerHTML = "";
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(s.config);
+          copy.textContent = 'کپی شد!';
+        } catch(e) {
+          copy.textContent = 'کپی انجام نشد';
+        }
+      };
 
- const filtered = allServers.filter(s=>{
-  const matchesSearch =
-   (s.name||"").toLowerCase().includes(search) ||
-   (s.protocol||"").toLowerCase().includes(search);
-  return matchesSearch && (!country || s.country===country);
- });
-
- document.getElementById("status").textContent =
-  filtered.length + " سرور نمایش داده می‌شود";
-
- if(!filtered.length){
-  area.textContent = "سروری برای نمایش وجود ندارد.";
-  return;
- }
-
- filtered.forEach(s=>{
-  const box = document.createElement("div");
-  box.className = "server";
-
-  const title = document.createElement("h3");
-  title.textContent = s.name || "بدون نام";
-
-  const info = document.createElement("p");
-  info.className = "info";
-  info.textContent =
-   (s.country||"نامشخص") + " | " + (s.protocol||"");
-
-  const config = document.createElement("div");
-  config.className = "config";
-  config.textContent = s.config || "";
-
-  const copy = document.createElement("button");
-  copy.textContent = "کپی کانفیگ";
-  copy.onclick = async ()=>{
-   try{
-    await navigator.clipboard.writeText(s.config);
-    copy.textContent = "کپی شد";
-    setTimeout(()=>copy.textContent="کپی کانفیگ",1500);
-   }catch(e){
-    copy.textContent = "کپی ناموفق";
-   }
+      box.append(title, info, config, copy);
+      area.appendChild(box);
+    });
   };
 
-  box.append(title,info,config,copy);
-  area.appendChild(box);
- });
+  const old = document.getElementById('serverScript');
+  if(old) old.remove();
+
+  const script = document.createElement('script');
+  script.id = 'serverScript';
+  script.src = API;
+  script.onerror = () => {
+    document.getElementById('status').textContent =
+      'خطا در اتصال به سرورها';
+  };
+  document.body.appendChild(script);
 }
 
+loadServers();
+
+ const status=document.getElementById('status');
+ const area=document.getElementById('servers');
+ try{
+  const response=await fetch(API);
+  if(!response.ok) throw new Error('خطا در دریافت اطلاعات');
+  const servers=await response.json();
+  area.innerHTML='';
+  if(!servers.length){
+   status.textContent='هنوز سروری منتشر نشده است.';
+   return;
+  }
+  status.textContent=servers.length+' سرور موجود است';
+  servers.forEach(s=>{
+   const box=document.createElement('section');
+   box.className='server';
+   const title=document.createElement('h3');
+   title.textContent=s.name||'بدون نام';
+   const info=document.createElement('p');
+   info.className='info';
+   info.textContent=(s.country||'نامشخص')+' | '+(s.protocol||'');
+   const config=document.createElement('div');
+   config.className='config';
+   config.textContent=s.config||'';
+   const copy=document.createElement('button');
+   copy.textContent='کپی کانفیگ';
+   copy.onclick=async()=>{
+    try{
+     await navigator.clipboard.writeText(s.config);
+     copy.textContent='کپی شد!';
+     setTimeout(()=>copy.textContent='کپی کانفیگ',1500);
+    }catch(e){copy.textContent='کپی انجام نشد';}
+   };
+   box.append(title,info,config,copy);
+   area.appendChild(box);
+  });
+ }catch(e){
+  status.textContent='دریافت سرورها ناموفق بود. اتصال API را بررسی کنید.';
+ }
+}
 loadServers();
 </script>
 </body>
