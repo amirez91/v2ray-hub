@@ -28,74 +28,9 @@ button{background:#078dbb;color:white;border:0;padding:12px 18px;border-radius:8
 <div id="servers"></div>
 </main>
 <script>
+const API = 'آدرس_API_را_اینجا_قرار_بده';
 
-const API = 'https://script.google.com/macros/s/AKfycbwOWSp1FIwY0oB-tuvSI9rPAjETOFuNSZc9Y_GZR4UhgJntmMxOaXNwprxIRvBwI_2PLw/exec?api=1&callback=showV2RayServers';
-
-function loadServers(){
-  document.getElementById('status').textContent =
-    'در حال دریافت سرورها...';
-
-  window.showV2RayServers = function(servers){
-    const area = document.getElementById('servers');
-    area.innerHTML = '';
-
-    if(!servers || !servers.length){
-      document.getElementById('status').textContent =
-        'هنوز سروری ثبت نشده است.';
-      return;
-    }
-
-    document.getElementById('status').textContent =
-      servers.length + ' سرور موجود است';
-
-    servers.forEach(s => {
-      const box = document.createElement('section');
-      box.className = 'server';
-
-      const title = document.createElement('h3');
-      title.textContent = s.name || 'بدون نام';
-
-      const info = document.createElement('p');
-      info.className = 'info';
-      info.textContent = (s.country || 'نامشخص') +
-        ' | ' + (s.protocol || '');
-
-      const config = document.createElement('div');
-      config.className = 'config';
-      config.textContent = s.config || '';
-
-      const copy = document.createElement('button');
-      copy.textContent = 'کپی کانفیگ';
-
-      copy.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(s.config);
-          copy.textContent = 'کپی شد!';
-        } catch(e) {
-          copy.textContent = 'کپی انجام نشد';
-        }
-      };
-
-      box.append(title, info, config, copy);
-      area.appendChild(box);
-    });
-  };
-
-  const old = document.getElementById('serverScript');
-  if(old) old.remove();
-
-  const script = document.createElement('script');
-  script.id = 'serverScript';
-  script.src = API;
-  script.onerror = () => {
-    document.getElementById('status').textContent =
-      'خطا در اتصال به سرورها';
-  };
-  document.body.appendChild(script);
-}
-
-loadServers();
-
+async function loadServers(){
  const status=document.getElementById('status');
  const area=document.getElementById('servers');
  try{
