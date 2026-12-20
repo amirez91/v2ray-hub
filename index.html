@@ -159,10 +159,12 @@ function renderServers(){
   title.textContent = s.name || "بدون نام";
 
   const info = document.createElement("p");
-  info.className = "info";
-  info.textContent =
-   (s.country||"نامشخص") + " | " + (s.protocol||"");
-
+info.className = "info";
+info.textContent =
+   (s.country || "نامشخص") + " | " +
+   (s.protocol || "نامشخص") + " | " +
+   "منبع: " + (s.source || "نامشخص") + " | " +
+   "پینگ: " + (s.ping || "نامشخص");
   const config = document.createElement("div");
   config.className = "config";
   config.textContent = s.config || "";
