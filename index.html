@@ -5,248 +5,240 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>V2H | V2Ray Hub</title>
-<meta name="theme-color" content="#0b1120">
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:#080e1b;
-  color:#eaf1ff;
-  font-family:Tahoma,Arial,sans-serif;
+  margin:0;background:#080d19;color:#edf2ff;
+  font-family:Tahoma,Arial,sans-serif
 }
-.container{width:min(100% - 28px,900px);margin:auto}
-header{text-align:center;padding:42px 10px 25px}
+header{
+  padding:25px 16px;text-align:center;
+  background:linear-gradient(135deg,#111d37,#101326);
+  border-bottom:1px solid #263653
+}
 .logo{
-  width:76px;height:76px;margin:auto auto 15px;
-  display:grid;place-items:center;border-radius:22px;
-  background:linear-gradient(135deg,#087eae,#55d5ff);
-  color:#061321;font-size:27px;font-weight:900;
-  box-shadow:0 8px 35px #087eae55;
+  font-size:42px;font-weight:bold;letter-spacing:3px;
+  color:#65a5ff
 }
-h1{font-size:30px;margin:8px 0;color:#55d5ff}
-.subtitle{color:#91a5c1;font-size:14px;line-height:2}
-.panel{
-  background:#111c2e;border:1px solid #253650;
-  border-radius:18px;padding:20px;margin:18px 0;
+header p{color:#aab8d0;margin-bottom:0}
+main{max-width:1000px;margin:28px auto;padding:0 16px}
+.filters{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:10px;margin-bottom:22px
 }
-.search{
-  width:100%;padding:15px;border-radius:12px;
-  border:1px solid #344761;background:#091426;
-  color:white;font:inherit;outline:none;
+input,select{
+  width:100%;padding:13px;border-radius:10px;
+  border:1px solid #2c3b59;background:#121b2d;
+  color:white;font:inherit;min-width:0
 }
-.search:focus{border-color:#55d5ff}
-.filters{display:flex;gap:10px;margin-top:12px}
-.filters select{
-  flex:1;min-width:0;padding:13px;border-radius:10px;
-  background:#091426;color:white;border:1px solid #344761;
-  font:inherit;
-}
-.section-title{font-size:17px;margin:0 0 15px}
-#count{color:#91a5c1;font-size:13px}
 .server{
-  background:#17253a;border:1px solid #2a3d59;
-  padding:17px;border-radius:15px;margin:13px 0;
-  overflow-wrap:anywhere;
+  background:#111a2b;border:1px solid #263653;
+  border-radius:15px;padding:19px;margin-bottom:15px
 }
-.server-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.server h3{margin:0;font-size:17px;color:#fff}
-.protocol{
-  background:#123b53;color:#65d6ff;
-  padding:6px 10px;border-radius:20px;font-size:11px;
-  white-space:nowrap;
+.server h3{margin:0 0 14px;color:#75aaff}
+.info{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-bottom:13px
 }
-.details{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;margin:16px 0;
+.tag{
+  background:#1c2a43;color:#c7d9f7;
+  padding:7px 10px;border-radius:8px;font-size:13px
 }
-.detail{
-  background:#0d192b;padding:11px;border-radius:10px;
-  min-width:0;
+.source{
+  border-top:1px solid #263653;padding-top:12px;
+  margin-top:12px;line-height:1.9;
+  overflow-wrap:anywhere
 }
-.detail small{display:block;color:#8da2bf;font-size:11px;margin-bottom:7px}
-.detail strong{font-size:13px;overflow-wrap:anywhere}
-.copy{
-  width:100%;border:0;border-radius:10px;padding:13px;
-  background:#087eae;color:white;font:inherit;
-  font-weight:bold;cursor:pointer;
+.source strong{color:#83b4ff}
+.source2{
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  color:#d5deef;margin-top:5px
 }
-.copy:active{transform:scale(.99)}
-#status{text-align:center;color:#8da2bf;padding:15px;font-size:13px;line-height:2}
-.empty{text-align:center;color:#91a5c1;padding:25px}
-footer{text-align:center;color:#647894;font-size:12px;padding:25px}
-@media(max-width:480px){
-  header{padding-top:28px}
-  h1{font-size:25px}
-  .panel{padding:14px}
-  .filters{flex-direction:column}
-  .details{gap:8px}
-  .server{padding:14px}
-  .server h3{font-size:15px}
+button{
+  border:0;border-radius:9px;padding:10px 15px;
+  background:#3478ee;color:white;font:inherit;
+  cursor:pointer;margin-top:12px
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+.empty{text-align:center;color:#9eacc4;padding:35px}
+#status{color:#9eacc4;text-align:center;margin:20px}
+footer{text-align:center;color:#77869f;padding:25px;font-size:12px}
+@media(max-width:650px){
+  .filters{grid-template-columns:1fr}
+  .logo{font-size:35px}
+  main{margin-top:18px}
+  .server{padding:15px}
 }
 </style>
 </head>
 <body>
-<div class="container">
 
 <header>
   <div class="logo">V2H</div>
-  <h1>V2Ray Hub</h1>
-  <div class="subtitle">مرکز اطلاعات عمومی سرورها</div>
+  <h2>V2Ray Hub</h2>
+  <p>مرکز اطلاعات و منابع عمومی</p>
 </header>
 
-<section class="panel">
-  <input id="search" class="search" type="search"
-    placeholder="جست‌وجو بر اساس نام یا کشور...">
+<main>
   <div class="filters">
-    <select id="country">
+    <input id="search" placeholder="جست‌وجو..." oninput="renderServers()">
+
+    <select id="countryFilter" onchange="renderServers()">
       <option value="">همه کشورها</option>
     </select>
-    <select id="protocol">
+
+    <select id="protocolFilter" onchange="renderServers()">
       <option value="">همه پروتکل‌ها</option>
     </select>
   </div>
-</section>
 
-<section class="panel">
-  <div class="server-head">
-    <h2 class="section-title">فهرست اطلاعات</h2>
-    <span id="count">۰ مورد</span>
-  </div>
-  <div id="servers" class="empty">در حال دریافت اطلاعات...</div>
-</section>
+  <div id="status">در حال دریافت اطلاعات...</div>
+  <div id="serverList"></div>
+</main>
 
-<p id="status">در حال اتصال به منبع اطلاعات...</p>
-<footer>V2H · V2Ray Hub</footer>
-</div>
+<footer>V2H — V2Ray Hub</footer>
 
 <script>
-const API =
-"https://script.google.com/macros/s/AKfycbwOWSp1FIwY0oB-tuvSI9rPAjETOFuNSZc9Y_GZR4UhgJntmMxOaXNwprxIRvBwI_2PLw/exec?api=1&callback=showV2RayServers";
+const API_URL =
+'https://script.google.com/macros/s/AKfycbwOWSp1FIwY0oB-tuvSI9rPAjETOFuNSZc9Y_GZR4UhgJntmMxOaXNwprxIRvBwI_2PLw/exec';
 
-let allServers=[];
+let servers = [];
+
+function loadServers(){
+  const script = document.createElement('script');
+  script.src = API_URL + '?api=1&callback=showV2RayServers';
+  script.onerror = () => {
+    document.getElementById('status').textContent =
+      'دریافت اطلاعات ناموفق بود. دوباره تلاش کن.';
+  };
+  document.body.appendChild(script);
+}
 
 function showV2RayServers(data){
-  allServers=Array.isArray(data)?data:[];
+  servers = Array.isArray(data) ? data : [];
+
+  document.getElementById('status').textContent =
+    servers.length ? '' : 'اطلاعاتی برای نمایش وجود ندارد.';
+
   fillFilters();
   renderServers();
-  document.getElementById("status").textContent=
-    "اطلاعات با موفقیت دریافت شد.";
 }
 
 function fillFilters(){
-  const countries=[...new Set(allServers.map(s=>s.country).filter(Boolean))].sort();
-  const protocols=[...new Set(allServers.map(s=>s.protocol).filter(Boolean))].sort();
+  const countries = [...new Set(
+    servers.map(s => s.country).filter(Boolean)
+  )];
 
-  const country=document.getElementById("country");
-  const protocol=document.getElementById("protocol");
+  const protocols = [...new Set(
+    servers.map(s => s.protocol).filter(Boolean)
+  )];
 
-  country.innerHTML='<option value="">همه کشورها</option>';
-  protocol.innerHTML='<option value="">همه پروتکل‌ها</option>';
+  const country = document.getElementById('countryFilter');
+  const protocol = document.getElementById('protocolFilter');
 
-  countries.forEach(value=>{
-    const option=document.createElement("option");
-    option.value=value;option.textContent=value;
+  country.innerHTML = '<option value="">همه کشورها</option>';
+  protocol.innerHTML = '<option value="">همه پروتکل‌ها</option>';
+
+  countries.forEach(value => {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = value;
     country.appendChild(option);
   });
 
-  protocols.forEach(value=>{
-    const option=document.createElement("option");
-    option.value=value;option.textContent=value;
+  protocols.forEach(value => {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = value;
     protocol.appendChild(option);
   });
 }
 
 function renderServers(){
-  const query=document.getElementById("search").value.trim().toLowerCase();
-  const selectedCountry=document.getElementById("country").value;
-  const selectedProtocol=document.getElementById("protocol").value;
+  const list = document.getElementById('serverList');
+  list.innerHTML = '';
 
-  const filtered=allServers.filter(s=>{
-    const text=[s.name,s.country,s.protocol,s.source].join(" ").toLowerCase();
-    return text.includes(query) &&
-      (!selectedCountry||s.country===selectedCountry) &&
-      (!selectedProtocol||s.protocol===selectedProtocol);
+  const query = document.getElementById('search').value.toLowerCase();
+  const country = document.getElementById('countryFilter').value;
+  const protocol = document.getElementById('protocolFilter').value;
+
+  const filtered = servers.filter(s => {
+    const searchable = [
+      s.name,s.country,s.protocol,s.source,s.source2
+    ].join(' ').toLowerCase();
+
+    return searchable.includes(query) &&
+      (!country || s.country === country) &&
+      (!protocol || s.protocol === protocol);
   });
 
-  const area=document.getElementById("servers");
-  area.replaceChildren();
-  document.getElementById("count").textContent=filtered.length+" مورد";
-
   if(!filtered.length){
-    area.textContent="موردی پیدا نشد.";
-    area.className="empty";
+    list.innerHTML = '<div class="empty">موردی پیدا نشد.</div>';
     return;
   }
-  area.className="";
 
-  filtered.forEach(s=>{
-    const card=document.createElement("article");
-    card.className="server";
+  filtered.forEach(s => {
+    const card = document.createElement('article');
+    card.className = 'server';
 
-    const head=document.createElement("div");
-    head.className="server-head";
+    const title = document.createElement('h3');
+    title.textContent = s.name || 'بدون نام';
 
-    const title=document.createElement("h3");
-    title.textContent=s.name||"بدون نام";
+    const info = document.createElement('div');
+    info.className = 'info';
 
-    const badge=document.createElement("span");
-    badge.className="protocol";
-    badge.textContent=s.protocol||"نامشخص";
-    head.append(title,badge);
+    [s.country,s.protocol].filter(Boolean).forEach(value => {
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = value;
+      info.appendChild(tag);
+    });
 
-    const details=document.createElement("div");
-    details.className="details";
+    const source1 = document.createElement('div');
+    source1.className = 'source';
 
-    addDetail(details,"کشور",s.country);
-    addDetail(details,"منبع",s.source);
+    const source1Title = document.createElement('strong');
+    source1Title.textContent = 'منبع اول: ';
 
-    const copy=document.createElement("button");
-    copy.className="copy";
-    copy.textContent="کپی اطلاعات عمومی";
-    copy.onclick=async()=>{
-      const text=[
-        "نام: "+(s.name||"نامشخص"),
-        "کشور: "+(s.country||"نامشخص"),
-        "پروتکل: "+(s.protocol||"نامشخص"),
-        "منبع: "+(s.source||"نامشخص")
-      ].join("\n");
+    const source1Text = document.createElement('span');
+    source1Text.textContent = s.source || 'ثبت نشده';
 
+    source1.append(source1Title,source1Text);
+
+    const source2 = document.createElement('div');
+    source2.className = 'source';
+
+    const source2Title = document.createElement('strong');
+    source2Title.textContent = 'منبع دوم / توضیحات:';
+
+    const source2Text = document.createElement('div');
+    source2Text.className = 'source2';
+    source2Text.textContent = s.source2 || 'توضیحی ثبت نشده است.';
+
+    const copy = document.createElement('button');
+    copy.textContent = 'کپی توضیحات عمومی';
+    copy.disabled = !s.source2;
+
+    copy.onclick = async () => {
       try{
-        await navigator.clipboard.writeText(text);
-        copy.textContent="کپی شد!";
-        setTimeout(()=>copy.textContent="کپی اطلاعات عمومی",1600);
-      }catch(e){
-        copy.textContent="کپی در این مرورگر پشتیبانی نمی‌شود";
+        await navigator.clipboard.writeText(s.source2);
+        copy.textContent = 'کپی شد!';
+        setTimeout(() => {
+          copy.textContent = 'کپی توضیحات عمومی';
+        },1500);
+      }catch(error){
+        copy.textContent = 'کپی انجام نشد';
       }
     };
 
-    card.append(head,details,copy);
-    area.appendChild(card);
+    source2.append(source2Title,source2Text,copy);
+
+    card.append(title,info,source1,source2);
+    list.appendChild(card);
   });
 }
 
-function addDetail(parent,label,value){
-  const box=document.createElement("div");
-  box.className="detail";
-  const small=document.createElement("small");
-  small.textContent=label;
-  const strong=document.createElement("strong");
-  strong.textContent=value||"نامشخص";
-  box.append(small,strong);
-  parent.appendChild(box);
-}
-
-document.getElementById("search").addEventListener("input",renderServers);
-document.getElementById("country").addEventListener("change",renderServers);
-document.getElementById("protocol").addEventListener("change",renderServers);
-
-const script=document.createElement("script");
-script.src=API;
-script.onerror=()=>{
-  document.getElementById("servers").textContent="دریافت اطلاعات ناموفق بود.";
-  document.getElementById("status").textContent="اتصال به منبع اطلاعات برقرار نشد.";
-};
-document.body.appendChild(script);
+loadServers();
 </script>
 </body>
 </html>
